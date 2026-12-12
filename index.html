@@ -2,57 +2,88 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090f20">
+<meta name="theme-color" content="#160d25">
 <title>FINSMART — твои финансовые навыки</title>
 <style>
-:root{--bg:#080e1d;--panel:#111a30;--panel2:#17233d;--line:#253451;--text:#f3f6ff;--muted:#9aa9c4;--blue:#7895ff;--cyan:#53d8d0;--green:#54d6a0;--orange:#ffbd69;--red:#ff7585}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#1a2b56 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+:root{--bg:#160d25;--panel:#241536;--panel2:#302044;--line:#49345f;--text:#fff9ed;--muted:#c1b3d0;--blue:#f4c84a;--cyan:#d9a8ff;--green:#f4c84a;--orange:#ffd66b;--red:#ff8b9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#39204f 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
 button,input{font:inherit}button{cursor:pointer}.app{max-width:480px;margin:auto;min-height:100vh;padding:0 16px 100px}
 header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 17px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.08em;font-size:18px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#7794ff,#5269db);display:grid;place-items:center;box-shadow:0 7px 22px #536dd455}.logo svg{width:21px}
-.pill{font-size:11px;color:#a9baff;background:#202f55;border:1px solid #344979;padding:5px 9px;border-radius:99px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.08em;font-size:18px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#f4cf55,#8c55c7);display:grid;place-items:center;box-shadow:0 7px 22px #d7aa3b55}.logo svg{width:21px}
+.pill{font-size:11px;color:#ffe08a;background:#3b2850;border:1px solid #75528b;padding:5px 9px;border-radius:99px}
 .eyebrow{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--muted);text-transform:uppercase}
 h1{font-size:28px;line-height:1.12;margin:7px 0 6px;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
 p{margin:0;color:var(--muted)}.sub{font-size:13px;color:var(--muted)}
 .card{background:linear-gradient(145deg,rgba(22,34,60,.98),rgba(15,24,43,.98));border:1px solid var(--line);border-radius:20px;padding:17px;margin-top:14px;box-shadow:0 12px 30px #0000001c}
-.hero{background:linear-gradient(135deg,#253d83,#172d60 55%,#17213e);border:1px solid #4963a4;border-radius:23px;padding:20px;margin-top:8px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#512d70,#38204f 55%,#261633);border:1px solid #77529a;border-radius:23px;padding:20px;margin-top:8px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff17;border-radius:50%;right:-70px;top:-80px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05}
-.hero .balance{font-size:34px;font-weight:850;letter-spacing:-.04em;margin:7px 0 2px}.hero .caption{font-size:12px;color:#c6d3ff}
-.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.mini{background:#0e1b3b70;border:1px solid #ffffff1c;border-radius:13px;padding:11px}.mini b{display:block;font-size:18px}.mini span{font-size:11px;color:#c0ccee}
+.hero .balance{font-size:34px;font-weight:850;letter-spacing:-.04em;margin:7px 0 2px}.hero .caption{font-size:12px;color:#ffedb4}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.mini{background:#26163370;border:1px solid #ffffff1c;border-radius:13px;padding:11px}.mini b{display:block;font-size:18px}.mini span{font-size:11px;color:#e8d9f5}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 0}.link{background:none;border:0;color:var(--blue);font-size:12px;font-weight:700;padding:5px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;text-align:left;color:var(--text);min-height:112px}.tile:active,.nav button:active{transform:scale(.98)}.tile .ico{width:34px;height:34px;border-radius:11px;background:#263963;color:#a9bcff;display:grid;place-items:center;margin-bottom:10px}.tile b{display:block;font-size:14px}.tile small{color:var(--muted);font-size:11px}
-.progress{height:8px;background:#26334c;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px}
-.mission{display:flex;gap:12px;align-items:center}.mission-icon{width:44px;height:44px;flex:none;border-radius:14px;background:#25365d;display:grid;place-items:center;color:#a9bcff;font-size:20px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#0b1325f2;backdrop-filter:blur(18px);border-top:1px solid #26334c;z-index:5}
-.nav button{background:none;border:0;color:#8291ad;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:4px 0}.nav button.active{color:#a9bcff}.nav svg{width:20px;height:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;text-align:left;color:var(--text);min-height:112px}.tile:active,.nav button:active{transform:scale(.98)}.tile .ico{width:34px;height:34px;border-radius:11px;background:#49305e;color:#ffe08a;display:grid;place-items:center;margin-bottom:10px}.tile b{display:block;font-size:14px}.tile small{color:var(--muted);font-size:11px}
+.progress{height:8px;background:#49345f;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px}
+.mission{display:flex;gap:12px;align-items:center}.mission-icon{width:44px;height:44px;flex:none;border-radius:14px;background:#49305e;display:grid;place-items:center;color:#ffe08a;font-size:20px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#1b1029f2;backdrop-filter:blur(18px);border-top:1px solid #49345f;z-index:5}
+.nav button{background:none;border:0;color:#b7a4c9;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:4px 0}.nav button.active{color:#ffe08a}.nav svg{width:20px;height:20px}
 .view{display:none}.view.active{display:block}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.money{font-size:23px;font-weight:800;letter-spacing:-.03em}.muted{color:var(--muted)}
-input[type=number],input[type=text]{width:100%;background:#0b1427;color:var(--text);border:1px solid #334361;border-radius:12px;padding:12px;outline:none}
+input[type=number],input[type=text]{width:100%;background:#1b1029;color:var(--text);border:1px solid #624777;border-radius:12px;padding:12px;outline:none}
 input:focus{border-color:var(--blue)}label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
-.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:750;background:linear-gradient(120deg,#7895ff,#5874e8);color:#081126;box-shadow:0 6px 18px #5d7be433}.btn.secondary{background:#243453;color:#dce5ff;box-shadow:none;border:1px solid #344666}.btn.full{width:100%;margin-top:13px}
+.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:750;background:linear-gradient(120deg,#f4c84a,#5874e8);color:#081126;box-shadow:0 6px 18px #e7bd4a33}.btn.secondary{background:#49305e;color:#fff0c2;box-shadow:none;border:1px solid #344666}.btn.full{width:100%;margin-top:13px}
 .category{display:flex;align-items:center;gap:10px;margin:13px 0}.category .name{flex:1;font-size:13px}.category strong{font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
-.notice{padding:12px;background:#192844;border:1px solid #2c4168;border-radius:13px;color:#c7d5f5;font-size:12px;margin-top:12px}
-.scenario{border:1px solid var(--line);background:#121e36;border-radius:17px;padding:15px;margin-top:12px}
-.choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #30415f;border-radius:12px;margin-top:8px;cursor:pointer;color:#dce5f7;font-size:13px}.choice input{accent-color:#7895ff;margin-top:3px}
-.choice.selected{background:#202f55;border-color:#7895ff}
-.feedback{padding:13px;border-radius:13px;background:#172b37;border:1px solid #2b6657;margin-top:12px;color:#c9f5e3;font-size:13px}
-.goalbar{height:11px;background:#27344d;border-radius:20px;overflow:hidden;margin:10px 0}.goalbar i{display:block;height:100%;background:linear-gradient(90deg,#52d6a1,#4dbfcb)}
+.notice{padding:12px;background:#302044;border:1px solid #65477c;border-radius:13px;color:#f0e2ff;font-size:12px;margin-top:12px}
+.scenario{border:1px solid var(--line);background:#2a1b3c;border-radius:17px;padding:15px;margin-top:12px}
+.choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #604575;border-radius:12px;margin-top:8px;cursor:pointer;color:#fff4df;font-size:13px}.choice input{accent-color:#f4c84a;margin-top:3px}
+.choice.selected{background:#3b2850;border-color:#f4c84a}
+.feedback{padding:13px;border-radius:13px;background:#33233c;border:1px solid #8a6a2e;margin-top:12px;color:#ffefc4;font-size:13px}
+.goalbar{height:11px;background:#49345f;border-radius:20px;overflow:hidden;margin:10px 0}.goalbar i{display:block;height:100%;background:linear-gradient(90deg,#f4c84a,#bd83e8)}
 .badge{font-size:10px;color:#a7e9d0;background:#173d37;padding:5px 8px;border-radius:99px}
 .empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+.tip-card{background:linear-gradient(145deg,#302044,#111a30);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:11px}.tip-card p{font-size:13px;line-height:1.55;margin-top:6px}.goal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.warning{background:#3b2b20;border:1px solid #b58a36;color:#ffedbd;border-radius:13px;padding:12px;font-size:13px;margin-top:10px}.transaction{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.transaction:last-child{border:0}
+.modal-backdrop{position:fixed;inset:0;background:#020817cc;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modal-backdrop.show{display:flex}.modal{width:min(420px,100%);background:#14213a;border:1px solid #3a4d70;border-radius:20px;padding:20px;box-shadow:0 24px 80px #000b}.modal p{font-size:13px;line-height:1.5;margin:8px 0 14px}.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
 .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.statbox{background:#0d172a;border:1px solid var(--line);border-radius:14px;padding:13px}.statbox b{display:block;font-size:22px}.statbox span{font-size:11px;color:var(--muted)}
 .chart{height:130px;display:flex;align-items:end;gap:9px;padding:12px 3px 0;border-bottom:1px solid #34415a}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end}.barcol i{display:block;width:70%;min-height:3px;background:linear-gradient(180deg,#7c9aff,#4e68c6);border-radius:7px 7px 2px 2px}.barcol small{font-size:10px;color:var(--muted)}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#e7f7ef;color:#0d5138;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:700;z-index:10;display:none;white-space:nowrap}
 @media(min-width:700px){body{padding:20px 0}.app{border:1px solid #1b2944;border-radius:25px;overflow:hidden;background:#0b1222;box-shadow:0 20px 80px #0008}}
+
+.auth-card{background:linear-gradient(145deg,#302044,#21142f);border:1px solid #79549a;border-radius:18px;padding:14px;margin:12px 0}
+.auth-card input{width:100%;background:#1b1029;color:var(--text);border:1px solid #624777;border-radius:12px;padding:12px;outline:none}
+.auth-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.auth-row .btn{flex:1}
+.auth-status{font-size:12px;color:var(--muted);margin-top:8px}
+.auth-hidden{display:none!important}
 </style></head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M4 17V7m0 10h16M8 14l4-4 3 2 5-6"/></svg></div>FINSMART</div><span class="pill" id="saveStatus">ПРОГРЕСС ЛОКАЛЬНО</span></header>
+<header><div class="brand"><div class="logo" aria-label="Белочка FINSMART" style="font-size:23px;background:linear-gradient(145deg,#f6d65e,#d9a62f);box-shadow:0 7px 22px #d6a83b55">🐿️</div>FINSMART <span style="font-size:15px;letter-spacing:0">🌰🥜</span></div><span class="pill" id="saveStatus">ПРОГРЕСС ЛОКАЛЬНО</span></header>
+
+
+<div class="auth-card" id="authCard">
+  <div class="row"><b id="authTitle">Аккаунт FINSMART</b><span class="badge" id="authBadge">Гость</span></div>
+  <p class="sub" id="authIntro" style="margin-top:5px">Создай аккаунт, чтобы сохранять прогресс между устройствами.</p>
+  <div id="authForm">
+    <label for="authUsername">Имя пользователя</label>
+    <input id="authUsername" type="text" minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" placeholder="Например, fin_smart">
+    <label for="authPassword">Пароль</label>
+    <input id="authPassword" type="password" minlength="8" maxlength="72" autocomplete="current-password" placeholder="Не менее 8 символов">
+    <div class="auth-row" style="margin-top:12px">
+      <button class="btn" type="button" onclick="authSubmit('login')">Войти</button>
+      <button class="btn secondary" type="button" onclick="authSubmit('register')">Регистрация</button>
+    </div>
+    <div class="auth-status">Без почты и телефона. Если забудешь пароль, восстановить его пока нельзя. Не используй пароль от других аккаунтов.</div>
+  </div>
+  <div id="authSignedIn" class="auth-hidden">
+    <p class="sub" id="signedInAs"></p>
+    <button class="btn secondary full" type="button" onclick="authLogout()">Выйти</button>
+  </div>
+  <div class="auth-status" id="authMessage" role="status" aria-live="polite"></div>
+</div>
 
 <section id="home" class="view active">
 <div class="eyebrow">ТВОЙ ФИНАНСОВЫЙ ПРОФИЛЬ</div><h1>Привет! 👋</h1><p class="sub">Учись управлять деньгами на безопасных примерах.</p>
 <div class="hero"><div class="caption">ТВОЙ УЧЕБНЫЙ БЮДЖЕТ</div><div class="balance" id="homeBalance">15 000 ₽</div><div class="caption">Условные деньги · виртуальный месяц</div>
-<div class="hero-stats"><div class="mini"><b id="homeSaved">0 ₽</b><span>Накопления</span></div><div class="mini"><b id="homeMissions">0 / 3</b><span>Пройдено миссий</span></div></div></div>
+<div class="hero-stats"><div class="mini"><b id="homeSaved">0 ₽</b><span>Накопления</span></div><div class="mini"><b id="homeMissions">0 / 12</b><span>Пройдено миссий</span></div></div></div>
 <div class="section-head"><h2>Продолжить обучение</h2><button class="link" onclick="go('missions')">Все миссии →</button></div>
 <div class="card mission"><div class="mission-icon">✦</div><div style="flex:1"><b>Твой первый бюджет</b><p class="sub">Распредели доход и сохрани баланс.</p></div><button class="btn" onclick="go('budget')">Начать</button></div>
 <div class="section-head"><h2>Исследуй FINSMART</h2></div>
@@ -81,57 +112,64 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 <div class="eyebrow">ПЛАНИРУЙ БУДУЩЕЕ</div><h1>Мои цели</h1><p class="sub">Создай цель и посмотри, как постепенно к ней прийти.</p>
 <div class="card"><h2>Новая цель</h2><label for="goalName">На что копишь?</label><input id="goalName" type="text" maxlength="40" placeholder="Например, на наушники">
 <label for="goalTarget">Сколько нужно, ₽</label><input id="goalTarget" type="number" min="1" max="1000000" placeholder="6000">
-<label for="goalCurrent">Уже накоплено, ₽</label><input id="goalCurrent" type="number" min="0" max="1000000" value="0">
+<label for="goalCurrent">Уже накоплено, ₽</label><input id="goalCurrent" type="number" min="0" max="1000000" value="0"><label for="goalDate">Желаемая дата (необязательно)</label><input id="goalDate" type="date">
 <button class="btn full" onclick="addGoal()">Добавить цель</button></div>
-<div id="goalsList"></div>
+<div class="section-head"><h2>Твои копилки</h2></div><div id="goalsList"></div><div class="notice">Пополнения и снятия здесь учебные. При снятии сайт предупредит, как изменится срок достижения цели.</div>
 </section>
 
 <section id="missions" class="view">
-<div class="eyebrow">УЧИСЬ НА ПРАКТИКЕ</div><h1>Финансовые ситуации</h1><p class="sub">Выбирай решение и изучай его последствия.</p>
-<div class="scenario"><div class="row"><span class="badge">МИССИЯ 01</span><span class="sub">Бюджет</span></div><h2 style="margin-top:12px">Первый месяц</h2><p>У тебя есть 15 000 ₽ на месяц. После планирования ты заметил(а), что распределил(а) 16 500 ₽.</p><p style="margin-top:10px;color:#dce5f7">Что стоит сделать?</p><div id="mission1">
-<label class="choice"><input type="radio" name="m1" value="a"> Пересмотреть необязательные расходы и уложиться в бюджет</label>
-<label class="choice"><input type="radio" name="m1" value="b"> Просто потратить больше, чем есть</label>
-<label class="choice"><input type="radio" name="m1" value="c"> Не учитывать часть расходов</label>
-<button class="btn full" onclick="answerMission(1)">Проверить решение</button><div id="fb1"></div></div></div>
-<div class="scenario"><div class="row"><span class="badge">МИССИЯ 02</span><span class="sub">Импульсивная покупка</span></div><h2 style="margin-top:12px">Скидка только сегодня?</h2><p>Ты увидел(а) вещь со скидкой. Она не была запланирована, но реклама обещает, что предложение скоро закончится.</p><p style="margin-top:10px;color:#dce5f7">Как поступишь?</p>
-<label class="choice"><input type="radio" name="m2" value="a"> Проверю, нужна ли мне вещь и вписывается ли она в бюджет</label>
-<label class="choice"><input type="radio" name="m2" value="b"> Куплю сразу, пока действует скидка</label>
-<label class="choice"><input type="radio" name="m2" value="c"> Возьму деньги из накоплений, не меняя план</label>
-<button class="btn full" onclick="answerMission(2)">Проверить решение</button><div id="fb2"></div></div>
-<div class="scenario"><div class="row"><span class="badge">МИССИЯ 03</span><span class="sub">Финансовый резерв</span></div><h2 style="margin-top:12px">Непредвиденные расходы</h2><p>В середине месяца возникла необходимая незапланированная трата в 1 500 ₽. У тебя есть резерв.</p><p style="margin-top:10px;color:#dce5f7">Что разумнее рассмотреть?</p>
-<label class="choice"><input type="radio" name="m3" value="a"> Использовать часть резерва и позже оценить, как его восстановить</label>
-<label class="choice"><input type="radio" name="m3" value="b"> Игнорировать обязательную трату</label>
-<label class="choice"><input type="radio" name="m3" value="c"> Сразу потратить все накопления на цель</label>
-<button class="btn full" onclick="answerMission(3)">Проверить решение</button><div id="fb3"></div></div>
+<div class="eyebrow">УЧИСЬ НА ПРАКТИКЕ</div><h1>Финансовые ситуации</h1><p class="sub">12 ситуаций из повседневной жизни. Выбирай решение и изучай последствия.</p>
+<div class="stat-grid" style="margin-top:14px"><div class="statbox"><b id="missionCount">0 / 12</b><span>Пройдено миссий</span></div><div class="statbox"><b id="missionXP">0 XP</b><span>Получено баллов</span></div></div>
+<div id="missionsList"></div>
 </section>
+<section id="tips" class="view"><div class="eyebrow">ФИНАНСОВАЯ ГРАМОТНОСТЬ</div><h1>Финансовая академия</h1><p class="sub">Короткие советы, которые можно применять в обычной жизни.</p><div id="tipsList"></div></section>
 
 <section id="progress" class="view">
 <div class="eyebrow">ТВОЁ РАЗВИТИЕ</div><h1>Мой прогресс</h1><p class="sub">Отслеживай освоенные навыки.</p>
-<div class="card"><div class="stat-grid"><div class="statbox"><b id="pMissions">0 / 3</b><span>Пройдено миссий</span></div><div class="statbox"><b id="pPoints">0 XP</b><span>Учебные баллы</span></div><div class="statbox"><b id="pGoals">0</b><span>Финансовые цели</span></div><div class="statbox"><b id="pSaved">0 ₽</b><span>В учебных накоплениях</span></div></div></div>
+<div class="card"><div class="stat-grid"><div class="statbox"><b id="pMissions">0 / 12</b><span>Пройдено миссий</span></div><div class="statbox"><b id="pPoints">0 XP</b><span>Учебные баллы</span></div><div class="statbox"><b id="pGoals">0</b><span>Финансовые цели</span></div><div class="statbox"><b id="pSaved">0 ₽</b><span>В учебных накоплениях</span></div></div></div>
 <div class="card"><h2>Твои навыки</h2><div id="skillList"></div></div>
 <div class="card"><h2>Твой путь</h2><div class="chart" id="progressChart"><div class="barcol"><i style="height:8%"></i><small>Старт</small></div><div class="barcol"><i style="height:8%"></i><small>Бюджет</small></div><div class="barcol"><i style="height:8%"></i><small>Цели</small></div><div class="barcol"><i style="height:8%"></i><small>Решения</small></div></div><p class="sub" style="margin-top:10px">Баллы начисляются за прохождение учебных миссий.</p></div>
-<div class="notice" id="storageNotice">Прогресс сохраняется в этом браузере на этом устройстве. Для переноса на другое устройство скачай резервную копию.</div>
+<div class="notice" id="storageNotice">В гостевом режиме прогресс хранится на этом устройстве. После входа он синхронизируется с аккаунтом FINSMART.</div>
 <button class="btn secondary full" onclick="exportProgress()">Скачать резервную копию прогресса</button>
 <label for="importFile">Восстановить прогресс из резервной копии</label><input id="importFile" type="file" accept="application/json" onchange="importProgress(event)">
 <button class="btn secondary full" onclick="resetAll()">Сбросить учебный прогресс</button>
 </section>
 
-<nav class="nav">
-<button class="active" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
-<button data-go="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 15h4"/></svg>Бюджет</button>
-<button data-go="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Цели</button>
-<button data-go="missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 9 9-9 9-9-9z"/><path d="m9 12 2 2 4-4"/></svg>Миссии</button>
-<button data-go="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17M8 15l4-4 3 2 5-7"/></svg>Прогресс</button>
-</nav><div id="toast" class="toast"></div>
+<nav class="nav" style="grid-template-columns:repeat(6,1fr)">
+<button class="active" data-go="home">⌂<span>Главная</span></button><button data-go="budget">▤<span>Бюджет</span></button><button data-go="goals">◎<span>Копилки</span></button><button data-go="missions">◇<span>Миссии</span></button><button data-go="tips">✦<span>Советы</span></button><button data-go="progress">↗<span>Прогресс</span></button>
+</nav>
+<div class="modal-backdrop" id="moneyModal" role="dialog" aria-modal="true" aria-labelledby="moneyModalTitle">
+ <div class="modal"><h2 id="moneyModalTitle">Операция с копилкой</h2>
+ <p id="moneyModalText">Укажи сумму операции.</p><label for="moneyAmount">Сумма, ₽</label>
+ <input id="moneyAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Например, 500">
+ <div id="withdrawWarning" class="warning" style="display:none"></div>
+ <div class="modal-actions"><button class="btn secondary" type="button" onclick="closeMoneyDialog()">Отмена</button>
+ <button class="btn" type="button" id="moneyConfirm" onclick="confirmMoneyOperation()">Продолжить</button></div></div></div>
+<div id="toast" class="toast"></div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const KEY='finsmart_v1';
-const DEFAULT_STATE={budget:{needs:5000,wants:3000,savings:4000,reserve:3000},goals:[],missions:{},xp:0};
-let storageOK=true;
-function readSaved(){try{return JSON.parse(window.localStorage.getItem(KEY)||'null')}catch(e){storageOK=false;return null}}
-let state=readSaved()||structuredClone(DEFAULT_STATE);
+const DEFAULT_STATE={budget:{needs:5000,wants:3000,savings:4000,reserve:3000},goals:[],missions:{},transactions:[],xp:0};
+const SUPABASE_URL='https://ytxamsfmfngflgsqbiwn.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl0eGFtc2ZtZm5nZmxnc3FiaXduIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMDE3MjksImV4cCI6MjExMjY3NzcyOX0.9X00W4U7QgffE6I6KevQ0R9haD_6ROPQRpxu1JT7_fs';
+const AUTH_FUNCTION_URL=SUPABASE_URL+'/functions/v1/hyper-action';
+let storageOK=true, currentUser=null, cloudReady=false, syncTimer=null, sb=null;
+function readSaved(key=KEY){try{return JSON.parse(window.localStorage.getItem(key)||'null')}catch(e){storageOK=false;return null}}
+function normalizeState(s){s=s||structuredClone(DEFAULT_STATE);s.transactions=s.transactions||[];s.goals=(s.goals||[]).map(g=>({...g,transactions:g.transactions||[]}));s.missions=s.missions||{};for(let i=1;i<=3;i++){if(['a','b','c'].includes(s.missions[i]))s.missions[i]=String({a:0,b:1,c:2}[s.missions[i]]);}return s}
+let state=normalizeState(readSaved());
 const fmt=n=>Math.round(Number(n)||0).toLocaleString('ru-RU')+' ₽';
-function store(){try{window.localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;document.getElementById('saveStatus').textContent='ПРОГРЕСС СОХРАНЁН'}catch(e){storageOK=false;document.getElementById('saveStatus').textContent='СОХРАНЕНИЕ НЕДОСТУПНО'}render()}
+function localKey(){return currentUser?'finsmart_v1_user_'+currentUser.id:KEY}
+function store(){
+  try{
+    window.localStorage.setItem(localKey(),JSON.stringify(state));
+    if(!currentUser) window.localStorage.setItem(KEY,JSON.stringify(state));
+    storageOK=true;
+    document.getElementById('saveStatus').textContent=currentUser?'АККАУНТ · СОХРАНЕНО':'ПРОГРЕСС ЛОКАЛЬНО';
+  }catch(e){storageOK=false;document.getElementById('saveStatus').textContent='СОХРАНЕНИЕ НЕДОСТУПНО'}
+  if(currentUser && sb) scheduleCloudSave();
+  render();
+}
 function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1900)}
 function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});render()}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
@@ -139,22 +177,174 @@ function budgetValues(){return Object.fromEntries(['needs','wants','savings','re
 function updateBudgetPreview(){let v=budgetValues(),sum=Object.values(v).reduce((a,b)=>a+b,0),left=15000-sum;document.getElementById('allocated').textContent=fmt(sum);document.getElementById('remaining').textContent=fmt(left);document.getElementById('remaining').style.color=left<0?'var(--red)':'var(--green)';document.getElementById('budgetBar').style.width=Math.min(100,sum/15000*100)+'%';document.getElementById('budgetMessage').textContent=left<0?'План превышает доход на '+fmt(-left)+'. Пересмотри категории.':left===0?'Бюджет распределён полностью. Хорошее начало!':'Осталось распределить '+fmt(left)+'. Можно оставить сумму свободной или добавить к одной из категорий.'}
 ['needs','wants','savings','reserve'].forEach(id=>document.getElementById(id).addEventListener('input',updateBudgetPreview));
 function saveBudget(){let v=budgetValues(),sum=Object.values(v).reduce((a,b)=>a+b,0);if(sum>15000){toast('План превышает доход');return}state.budget=v;store();toast('План бюджета сохранён')}
-function addGoal(){let name=document.getElementById('goalName').value.trim(),target=Number(document.getElementById('goalTarget').value),current=Number(document.getElementById('goalCurrent').value)||0;if(!name||target<=0||current<0||current>target){toast('Проверь название и суммы');return}state.goals.push({name,target,current});document.getElementById('goalName').value='';document.getElementById('goalTarget').value='';document.getElementById('goalCurrent').value='0';store();toast('Цель добавлена')}
-function renderGoals(){let root=document.getElementById('goalsList');if(!state.goals.length){root.innerHTML='<div class="card empty">Пока нет целей. Создай первую цель выше.</div>';return}root.innerHTML=state.goals.map((g,i)=>{let pct=Math.min(100,g.current/g.target*100);return `<div class="card"><div class="row"><b>${esc(g.name)}</b><span class="badge">${Math.round(pct)}%</span></div><div class="goalbar"><i style="width:${pct}%"></i></div><div class="row"><span class="sub">${fmt(g.current)} из ${fmt(g.target)}</span><button class="link" onclick="addToGoal(${i})">+ Пополнить</button></div></div>`}).join('')}
-function addToGoal(i){let g=state.goals[i],raw=prompt('Сколько виртуальных рублей добавить?');if(raw===null)return;let n=Number(raw);if(!Number.isFinite(n)||n<=0){toast('Введи положительную сумму');return}g.current=Math.min(g.target,g.current+n);store();toast('Прогресс цели обновлён')}
+function addGoal(){let name=document.getElementById('goalName').value.trim(),target=Number(document.getElementById('goalTarget').value),current=Number(document.getElementById('goalCurrent').value)||0,date=document.getElementById('goalDate').value;if(!name||target<=0||current<0||current>target){toast('Проверь название и суммы');return}state.goals.push({name,target,current,date,transactions:current?[{type:'Пополнение при создании',amount:current,at:new Date().toLocaleDateString('ru-RU')}]:[]});['goalName','goalTarget'].forEach(id=>document.getElementById(id).value='');document.getElementById('goalCurrent').value='0';document.getElementById('goalDate').value='';store();toast('Копилка создана')}
+function renderGoals(){let root=document.getElementById('goalsList');if(!state.goals.length){root.innerHTML='<div class="card empty">Пока нет копилок. Создай первую цель выше.</div>';return}root.innerHTML=state.goals.map((g,i)=>{let pct=Math.min(100,g.current/g.target*100),remaining=Math.max(0,g.target-g.current),days=g.date?Math.max(1,Math.ceil((new Date(g.date+'T12:00:00')-new Date())/86400000)):0,monthly=days?Math.ceil(remaining/Math.max(1,days/30)):0;return `<div class="card"><div class="row"><b>${esc(g.name)}</b><span class="badge">${Math.round(pct)}%</span></div><div class="goalbar"><i style="width:${pct}%"></i></div><div class="row"><span class="sub">${fmt(g.current)} из ${fmt(g.target)}</span><b>${fmt(remaining)} осталось</b></div>${g.date?`<p class="sub" style="margin-top:7px">Цель к ${new Date(g.date+'T12:00:00').toLocaleDateString('ru-RU')} · ориентир ${fmt(monthly)} в месяц</p>`:''}${pct>=100?'<div class="feedback">Цель достигнута! Отличная работа 🎉</div>':''}<div class="goal-actions"><button class="btn" onclick="openMoneyDialog(&quot;deposit&quot;,${i})">＋ Пополнить</button><button class="btn secondary" onclick="openMoneyDialog(&quot;withdraw&quot;,${i})">− Забрать</button></div><div class="section-head"><h3>История операций</h3></div>${(g.transactions||[]).length?(g.transactions||[]).slice().reverse().map(t=>`<div class="transaction"><span>${esc(t.type)} · ${esc(t.at)}</span><b>${t.type.includes('Снятие')?'−':'+'}${fmt(t.amount)}</b></div>`).join(''):'<p class="sub">Операций пока нет.</p>'}</div>`}).join('')}
+let moneyOperation=null;
+function openMoneyDialog(type,index){
+ const g=state.goals[index];if(!g){toast('Копилка не найдена');return}
+ moneyOperation={type,index};const input=document.getElementById('moneyAmount'),warning=document.getElementById('withdrawWarning');
+ document.getElementById('moneyModalTitle').textContent=type==='deposit'?'Пополнить копилку':'Забрать деньги';
+ document.getElementById('moneyModalText').textContent=type==='deposit'?'Сколько виртуальных рублей добавить? До цели осталось '+fmt(Math.max(0,g.target-g.current))+'.':'В копилке сейчас '+fmt(g.current)+'. Укажи сумму, которую хочешь забрать.';
+ document.getElementById('moneyConfirm').textContent=type==='deposit'?'Пополнить':'Проверить снятие';
+ document.getElementById('moneyConfirm').onclick=confirmMoneyOperation;
+ warning.style.display='none';warning.textContent='';input.value='';input.max=type==='deposit'?Math.max(0,g.target-g.current):Math.max(0,g.current);
+ document.getElementById('moneyModal').classList.add('show');setTimeout(()=>input.focus(),50);
+}
+function closeMoneyDialog(){document.getElementById('moneyModal').classList.remove('show');moneyOperation=null}
+function confirmMoneyOperation(){
+ if(!moneyOperation)return;const {type,index}=moneyOperation,g=state.goals[index],input=document.getElementById('moneyAmount'),warning=document.getElementById('withdrawWarning');
+ if(!g){closeMoneyDialog();toast('Копилка не найдена');return}
+ const n=Number(input.value);if(!Number.isSafeInteger(n)||n<=0){toast('Введи целую положительную сумму');return}
+ if(type==='deposit'){
+  const available=Math.max(0,g.target-g.current);if(n>available){toast('До цели осталось '+fmt(available));return}
+  g.current+=n;g.transactions=g.transactions||[];g.transactions.push({type:'Пополнение',amount:n,at:new Date().toLocaleDateString('ru-RU')});
+  closeMoneyDialog();store();toast('Копилка пополнена');return;
+ }
+ if(n>g.current){toast('В копилке доступно '+fmt(g.current));return}
+ const after=g.current-n,left=Math.max(0,g.target-after);warning.style.display='block';
+ warning.textContent='Перед снятием подумай: после операции в копилке останется '+fmt(after)+', а до цели — '+fmt(left)+'. Снятие может отдалить достижение цели.';
+ document.getElementById('moneyConfirm').textContent='Всё равно забрать';
+ document.getElementById('moneyConfirm').onclick=()=>finalizeWithdrawal(index,n);
+}
+function finalizeWithdrawal(index,n){
+ const g=state.goals[index];if(!g){closeMoneyDialog();return}if(n>g.current){closeMoneyDialog();toast('Сумма уже недоступна');return}
+ g.current-=n;g.transactions=g.transactions||[];g.transactions.push({type:'Снятие',amount:n,at:new Date().toLocaleDateString('ru-RU')});
+ closeMoneyDialog();store();toast('Снятие записано. Цель обновлена');
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const explanations={
-1:{a:'Верно. Если план превышает доход, нужно пересмотреть категории и сначала обеспечить необходимые расходы. Бюджет должен быть реалистичным.',b:'Расходы выше дохода могут привести к нехватке денег. Лучше заранее скорректировать план.',c:'Если не учитывать часть расходов, план перестаёт отражать реальную ситуацию. Полезно учитывать все траты.'},
-2:{a:'Хорошее решение. Пауза помогает отличить реальную потребность от давления рекламы и проверить, подходит ли покупка бюджету.',b:'Срочность предложения может подталкивать к импульсивной покупке. Сначала стоит оценить необходимость и бюджет.',c:'Использование накоплений меняет срок достижения цели. Перед решением важно осознанно оценить этот компромисс.'},
-3:{a:'Разумный вариант для необходимого расхода. Резерв как раз помогает справляться с неожиданными ситуациями; после этого можно продумать его восстановление.',b:'Если расход действительно необходим, игнорирование может создать дополнительные проблемы. Стоит пересмотреть бюджет.',c:'Это может сильно отдалить финансовую цель. Сначала стоит проверить, есть ли резерв или необязательные расходы, которые можно сократить.'}
-};
-const correct={1:'a',2:'a',3:'a'};
-function answerMission(n){let chosen=document.querySelector(`input[name="m${n}"]:checked`);if(!chosen){toast('Сначала выбери вариант');return}let key=chosen.value,fb=document.getElementById('fb'+n);let first=!state.missions[n];state.missions[n]=key;if(first)state.xp+=(key===correct[n]?20:10);fb.className='feedback';fb.textContent=explanations[n][key];store();toast(first?'Миссия завершена · баллы начислены':'Ответ обновлён')}
-function render(){let b=state.budget,saved=b.savings,done=Object.keys(state.missions).length;document.getElementById('homeBalance').textContent=fmt(15000);document.getElementById('homeSaved').textContent=fmt(saved);document.getElementById('homeMissions').textContent=done+' / 3';['needs','wants','savings','reserve'].forEach(k=>{if(document.activeElement!==document.getElementById(k))document.getElementById(k).value=b[k]});updateBudgetPreview();renderGoals();document.getElementById('pMissions').textContent=done+' / 3';document.getElementById('pPoints').textContent=state.xp+' XP';document.getElementById('pGoals').textContent=state.goals.length;document.getElementById('pSaved').textContent=fmt(saved);
-let names=['Планирование бюджета','Осознанные покупки','Финансовый резерв'];document.getElementById('skillList').innerHTML=names.map((n,i)=>{let v=!!state.missions[i+1];return `<div style="margin:13px 0"><div class="row"><span style="font-size:13px">${n}</span><span class="sub">${v?'Освоено':'Не пройдено'}</span></div><div class="progress" style="margin-top:7px"><i style="width:${v?100:0}%"></i></div></div>`}).join('');
-document.querySelectorAll('input[name^="m"]').forEach(el=>{let n=Number(el.name.slice(1));el.checked=state.missions[n]===el.value});for(let n=1;n<=3;n++){let fb=document.getElementById('fb'+n);if(state.missions[n]){fb.className='feedback';fb.textContent=explanations[n][state.missions[n]]}else{fb.className='';fb.textContent=''}}
-let bars=[8,done>=1?100:8, state.goals.length?100:8,done===3?100:8];document.getElementById('progressChart').innerHTML=bars.map((v,i)=>`<div class="barcol"><i style="height:${v}%"></i><small>${['Старт','Бюджет','Цели','Решения'][i]}</small></div>`).join('')}
-function resetAll(){if(confirm('Сбросить бюджет, цели и все учебные достижения?')){state={budget:{needs:5000,wants:3000,savings:4000,reserve:3000},goals:[],missions:{},xp:0};store();toast('Прогресс сброшен')}}
+const missionData=[
+['Первый месяц','Бюджет','У тебя 15 000 ₽ на месяц, но план расходов составил 16 500 ₽. Что сделать?',['Пересмотреть необязательные расходы','Потратить больше дохода','Не учитывать часть расходов'],0,'Если план превышает доход, пересмотри категории и оставь необходимые расходы в приоритете.'],
+['Скидка только сегодня?','Покупки','Ты увидел(а) скидку на незапланированную вещь. Как поступить?',['Проверить необходимость и бюджет','Купить немедленно','Взять деньги из цели'],0,'Скидка не делает ненужную покупку выгодной. Пауза помогает принять обдуманное решение.'],
+['Непредвиденная трата','Резерв','Возникла необходимая трата на 1 500 ₽. У тебя есть резерв.',['Использовать часть резерва и позже пополнить его','Игнорировать обязательную трату','Потратить все накопления на развлечения'],0,'Резерв предназначен для неожиданных необходимых расходов. После использования можно составить план его восстановления.'],
+['Покупка под влиянием друзей','Покупки','Друзья зовут купить дорогую вещь, которая тебе не нужна.',['Сравнить со своими планами и бюджетом','Купить, чтобы не выделяться','Занять деньги без плана возврата'],0,'Личные финансовые решения должны учитывать твои цели и возможности, а не давление окружения.'],
+['Цель на три месяца','Накопления','Ты хочешь накопить 6 000 ₽ за три месяца. Сколько примерно откладывать ежемесячно?',['2 000 ₽','500 ₽','6 000 ₽'],0,'Раздели сумму цели на количество месяцев: 6 000 ÷ 3 = 2 000 ₽ в месяц.'],
+['Неожиданный доход','Планирование','Тебе подарили 2 000 ₽ сверх обычного бюджета. Что разумно сделать?',['Решить, какую часть направить на цель, резерв и текущие желания','Сразу потратить всё','Считать, что бюджет больше не нужен'],0,'Даже дополнительный доход полезно распределить осознанно, а не тратить автоматически.'],
+['Подписка, о которой забыл(а)','Регулярные расходы','С карты/счёта регулярно списывается плата за сервис, которым ты не пользуешься.',['Проверить условия и отменить ненужную подписку','Игнорировать списания','Оформить ещё подписки'],0,'Регулярные небольшие расходы складываются. Полезно периодически проверять подписки и условия отмены.'],
+['Цена выросла','Инфляция','Товар, который стоил 1 000 ₽, теперь стоит 1 100 ₽. Что произошло?',['Цена выросла на 10%','Цена снизилась на 10%','Покупательная способность денег выросла'],0,'Инфляция означает общий рост цен со временем; на ту же сумму можно купить меньше товаров и услуг.'],
+['Подозрительный выигрыш','Безопасность','Пришло сообщение: «Ты выиграл(а) приз, отправь код из SMS».',['Не сообщать код и проверить источник независимо','Отправить код','Переслать данные карты'],0,'Коды подтверждения нельзя передавать другим людям. Сообщение о выигрыше может быть попыткой мошенничества.'],
+['Деньги до конца месяца','Бюджет','До следующего поступления ещё неделя, а свободных денег мало.',['Посмотреть остаток и временно сократить необязательные траты','Потратить резерв на развлечения','Не учитывать обязательные расходы'],0,'Сначала проверь обязательные расходы и остаток, затем скорректируй необязательные покупки.'],
+['Сравни две покупки','Осознанность','Две вещи похожи, но одна дешевле и выполняет ту же задачу.',['Сравнить качество, условия и реальную потребность','Всегда выбирать самую дорогую','Покупать обе'],0,'Сравнивать полезно не только цену, но и качество, срок службы и то, насколько вещь нужна.'],
+['Цель изменилась','Цели','Ты понял(а), что прежняя цель больше не актуальна. Что делать?',['Пересмотреть цель и при необходимости изменить план','Продолжать копить только потому, что начал(а)','Потратить всё без оценки'],0,'Финансовый план можно пересматривать, если изменились приоритеты. Важно осознанно решить, куда направить накопления.']
+];
+function renderMissions(){let root=document.getElementById('missionsList');root.innerHTML=missionData.map((m,i)=>{let n=i+1,done=state.missions[n]!==undefined;return `<div class="scenario"><div class="row"><span class="badge">МИССИЯ ${String(n).padStart(2,'0')}</span><span class="sub">${esc(m[1])}</span></div><h2 style="margin-top:12px">${esc(m[0])}</h2><p>${esc(m[2])}</p><p style="margin-top:10px;color:#fff4df">Как поступишь?</p>${m[3].map((a,j)=>`<label class="choice"><input type="radio" name="mission${n}" value="${j}" ${state.missions[n]===String(j)?'checked':''}> ${esc(a)}</label>`).join('')}<button class="btn full" onclick="answerMission(${n})">${done?'Обновить ответ':'Проверить решение'}</button>${done?`<div class="feedback">${esc(state.missions[n]==='0'?m[5]:'Попробуй ещё раз подумать над ситуацией. '+m[5])}</div>`:''}</div>`}).join('')}
+function answerMission(n){let chosen=document.querySelector(`input[name="mission${n}"]:checked`);if(!chosen){toast('Сначала выбери вариант');return}let key=chosen.value,first=state.missions[n]===undefined;state.missions[n]=key;if(first)state.xp+=(Number(key)===missionData[n-1][4]?20:10);store();renderMissions();toast(first?'Миссия завершена · баллы начислены':'Ответ обновлён')}
+const tips=[['Правило паузы','Перед необязательной покупкой подожди хотя бы сутки. Это помогает понять, действительно ли вещь нужна.'],['Планируй заранее','Запиши ожидаемые доходы и обязательные расходы до начала месяца. Так проще увидеть доступную сумму.'],['Разделяй желания и потребности','Потребности связаны с необходимым, желания — с тем, что приятно иметь. Обе категории допустимы, если бюджет сбалансирован.'],['Ставь конкретную цель','Укажи сумму и желаемый срок. Раздели сумму на число месяцев, чтобы получить ориентир накоплений.'],['Создай резерв','Небольшой запас помогает справляться с непредвиденными необходимыми расходами. Начинай с посильной суммы.'],['Проверяй подписки','Периодически смотри, за какие сервисы и услуги регулярно списываются деньги.'],['Сравнивай до покупки','Проверяй не только цену, но и качество, условия возврата и характеристики.'],['Понимай инфляцию','При росте цен одна и та же сумма со временем может покупать меньше товаров и услуг.'],['Защищай данные','Не сообщай пароли, PIN-коды и коды подтверждения из SMS или приложений.'],['Веди историю расходов','Краткие записи помогают заметить повторяющиеся траты и скорректировать бюджет.']];
+function renderTips(){document.getElementById('tipsList').innerHTML=tips.map((t,i)=>`<div class="tip-card"><div class="row"><b>${String(i+1).padStart(2,'0')}. ${esc(t[0])}</b><span class="badge">Совет</span></div><p>${esc(t[1])}</p></div>`).join('')}
+function render(){let b=state.budget,saved=state.goals.reduce((a,g)=>a+(Number(g.current)||0),0),done=Object.keys(state.missions).length;document.getElementById('homeBalance').textContent=fmt(15000);document.getElementById('homeSaved').textContent=fmt(saved);document.getElementById('homeMissions').textContent=done+' / 12';['needs','wants','savings','reserve'].forEach(k=>{if(document.activeElement!==document.getElementById(k))document.getElementById(k).value=b[k]});updateBudgetPreview();renderGoals();renderMissions();renderTips();document.getElementById('pMissions').textContent=done+' / 12';document.getElementById('missionCount').textContent=done+' / 12';document.getElementById('missionXP').textContent=state.xp+' XP';document.getElementById('pPoints').textContent=state.xp+' XP';document.getElementById('pGoals').textContent=state.goals.length;document.getElementById('pSaved').textContent=fmt(saved);let names=['Планирование бюджета','Осознанные покупки','Финансовый резерв','Накопления','Финансовая безопасность'];document.getElementById('skillList').innerHTML=names.map((n,i)=>{let ids=[[1,10],[2,4,11],[3],[5,6],[9]][i],v=ids.filter(x=>state.missions[x]!==undefined).length,pct=v/ids.length*100;return `<div style="margin:13px 0"><div class="row"><span style="font-size:13px">${n}</span><span class="sub">${v}/${ids.length}</span></div><div class="progress" style="margin-top:7px"><i style="width:${pct}%"></i></div></div>`}).join('');let bars=[8,done?Math.min(100,done/12*100):8,state.goals.length?100:8,Math.min(100,done/12*100)];document.getElementById('progressChart').innerHTML=bars.map((v,i)=>`<div class="barcol"><i style="height:${v}%"></i><small>${['Старт','Миссии','Цели','Навыки'][i]}</small></div>`).join('')}
+function exportProgress(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='finsmart-progress.json';a.click();URL.revokeObjectURL(url);toast('Резервная копия скачана')}
+function importProgress(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let data=JSON.parse(reader.result);if(!data||typeof data!=='object'||!data.budget||!Array.isArray(data.goals)||!data.missions)throw new Error('bad');state={...structuredClone(DEFAULT_STATE),...data,transactions:data.transactions||[],goals:data.goals.map(g=>({...g,transactions:g.transactions||[]}))};store();toast('Прогресс восстановлен')}catch(err){toast('Не удалось прочитать эту копию')}e.target.value=''};reader.readAsText(file)}
+function resetAll(){if(confirm('Сбросить бюджет, цели и все учебные достижения?')){state={budget:{needs:5000,wants:3000,savings:4000,reserve:3000},goals:[],missions:{},transactions:[],xp:0};store();toast('Прогресс сброшен')}}
+document.getElementById('moneyModal').addEventListener('click',e=>{if(e.target.id==='moneyModal')closeMoneyDialog()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMoneyDialog()});
 render();
+
+// FINSMART account integration. The public key belongs in the browser; never put a service-role key here.
+function authMessage(message, isError=false){
+  const el=document.getElementById('authMessage');
+  if(el){el.textContent=message;el.style.color=isError?'#ff9aa8':'#ffe08a';}
+}
+function initSupabase(){
+  if(!window.supabase || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes('ВСТАВЬ_СЮДА')){
+    authMessage('Для включения аккаунтов добавь публичный Supabase key в настройки файла.',true);
+    return false;
+  }
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}
+  });
+  return true;
+}
+async function authSubmit(action){
+  if(!initSupabase()) return;
+  const username=document.getElementById('authUsername').value.trim().toLowerCase();
+  const password=document.getElementById('authPassword').value;
+  if(!/^[a-z0-9_]{3,20}$/.test(username)){authMessage('Логин: 3–20 символов, латинские буквы, цифры и _.',true);return;}
+  if(password.length<8 || password.length>72){authMessage('Пароль должен содержать от 8 до 72 символов.',true);return;}
+  const buttons=document.querySelectorAll('#authForm button');
+  buttons.forEach(b=>b.disabled=true);
+  authMessage(action==='register'?'Создаём аккаунт…':'Входим…');
+  try{
+    const res=await fetch(AUTH_FUNCTION_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
+      body:JSON.stringify({action,username,password})
+    });
+    const result=await res.json();
+    if(!res.ok || !result.session) throw new Error(result.error||'Не удалось выполнить запрос.');
+    const {data,error}=await sb.auth.setSession({
+      access_token:result.session.access_token,
+      refresh_token:result.session.refresh_token
+    });
+    if(error) throw error;
+    currentUser=result.user||data.user;
+    await loadCloudProgress();
+    document.getElementById('authForm').classList.add('auth-hidden');
+    document.getElementById('authSignedIn').classList.remove('auth-hidden');
+    document.getElementById('authBadge').textContent='В аккаунте';
+    document.getElementById('authTitle').textContent='FINSMART · '+(currentUser.username||username);
+    document.getElementById('signedInAs').textContent='Ты вошёл как '+(currentUser.username||username)+'. Прогресс будет синхронизироваться.';
+    document.getElementById('saveStatus').textContent='АККАУНТ · СИНХРОНИЗАЦИЯ';
+    authMessage('Готово! Аккаунт подключён.');
+    render();
+  }catch(e){authMessage(e.message||'Ошибка авторизации.',true);}
+  finally{buttons.forEach(b=>b.disabled=false);}
+}
+async function loadCloudProgress(){
+  if(!sb||!currentUser)return;
+  const {data,error}=await sb.from('user_progress').select('progress').eq('user_id',currentUser.id).maybeSingle();
+  if(error) throw new Error('Не удалось загрузить прогресс из базы: '+error.message);
+  if(data&&data.progress){
+    state=normalizeState(data.progress);
+  }else{
+    state=normalizeState(readSaved());
+    await saveCloudProgress();
+  }
+  try{localStorage.setItem(localKey(),JSON.stringify(state));}catch(e){}
+}
+async function saveCloudProgress(){
+  if(!sb||!currentUser)return;
+  const {error}=await sb.from('user_progress').upsert({
+    user_id:currentUser.id,
+    progress:state,
+    updated_at:new Date().toISOString()
+  },{onConflict:'user_id'});
+  if(error) authMessage('Локально сохранено, но синхронизация не удалась: '+error.message,true);
+}
+function scheduleCloudSave(){
+  if(syncTimer) clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>saveCloudProgress(),700);
+}
+async function authLogout(){
+  if(sb&&currentUser){
+    try{await saveCloudProgress();await sb.auth.signOut();}catch(e){}
+  }
+  currentUser=null;
+  state=normalizeState(readSaved(KEY));
+  document.getElementById('authForm').classList.remove('auth-hidden');
+  document.getElementById('authSignedIn').classList.add('auth-hidden');
+  document.getElementById('authBadge').textContent='Гость';
+  document.getElementById('authTitle').textContent='Аккаунт FINSMART';
+  document.getElementById('authIntro').textContent='Создай аккаунт, чтобы сохранять прогресс между устройствами.';
+  document.getElementById('saveStatus').textContent='ПРОГРЕСС ЛОКАЛЬНО';
+  authMessage('Ты вышел из аккаунта. Гостевой прогресс остался на устройстве.');
+  render();
+}
+async function restoreSession(){
+  if(!initSupabase())return;
+  const {data}=await sb.auth.getSession();
+  if(data.session){
+    currentUser=data.session.user;
+    await loadCloudProgress();
+    document.getElementById('authForm').classList.add('auth-hidden');
+    document.getElementById('authSignedIn').classList.remove('auth-hidden');
+    document.getElementById('authBadge').textContent='В аккаунте';
+    const username=currentUser.user_metadata?.username||'пользователь';
+    document.getElementById('authTitle').textContent='FINSMART · '+username;
+    document.getElementById('signedInAs').textContent='Ты вошёл как '+username+'. Прогресс синхронизируется.';
+    document.getElementById('saveStatus').textContent='АККАУНТ · СИНХРОНИЗАЦИЯ';
+    render();
+  }
+}
+
+document.addEventListener('DOMContentLoaded',()=>{restoreSession().catch(e=>authMessage(e.message,true));});
 </script>
 </body></html>
