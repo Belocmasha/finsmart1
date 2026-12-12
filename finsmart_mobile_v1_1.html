@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090f20">
+<title>FINSMART — твои финансовые навыки</title>
+<style>
+:root{--bg:#080e1d;--panel:#111a30;--panel2:#17233d;--line:#253451;--text:#f3f6ff;--muted:#9aa9c4;--blue:#7895ff;--cyan:#53d8d0;--green:#54d6a0;--orange:#ffbd69;--red:#ff7585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#1a2b56 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:480px;margin:auto;min-height:100vh;padding:0 16px 100px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 17px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.08em;font-size:18px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#7794ff,#5269db);display:grid;place-items:center;box-shadow:0 7px 22px #536dd455}.logo svg{width:21px}
+.pill{font-size:11px;color:#a9baff;background:#202f55;border:1px solid #344979;padding:5px 9px;border-radius:99px}
+.eyebrow{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--muted);text-transform:uppercase}
+h1{font-size:28px;line-height:1.12;margin:7px 0 6px;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+p{margin:0;color:var(--muted)}.sub{font-size:13px;color:var(--muted)}
+.card{background:linear-gradient(145deg,rgba(22,34,60,.98),rgba(15,24,43,.98));border:1px solid var(--line);border-radius:20px;padding:17px;margin-top:14px;box-shadow:0 12px 30px #0000001c}
+.hero{background:linear-gradient(135deg,#253d83,#172d60 55%,#17213e);border:1px solid #4963a4;border-radius:23px;padding:20px;margin-top:8px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff17;border-radius:50%;right:-70px;top:-80px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05}
+.hero .balance{font-size:34px;font-weight:850;letter-spacing:-.04em;margin:7px 0 2px}.hero .caption{font-size:12px;color:#c6d3ff}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}.mini{background:#0e1b3b70;border:1px solid #ffffff1c;border-radius:13px;padding:11px}.mini b{display:block;font-size:18px}.mini span{font-size:11px;color:#c0ccee}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 0}.link{background:none;border:0;color:var(--blue);font-size:12px;font-weight:700;padding:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;text-align:left;color:var(--text);min-height:112px}.tile:active,.nav button:active{transform:scale(.98)}.tile .ico{width:34px;height:34px;border-radius:11px;background:#263963;color:#a9bcff;display:grid;place-items:center;margin-bottom:10px}.tile b{display:block;font-size:14px}.tile small{color:var(--muted);font-size:11px}
+.progress{height:8px;background:#26334c;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px}
+.mission{display:flex;gap:12px;align-items:center}.mission-icon{width:44px;height:44px;flex:none;border-radius:14px;background:#25365d;display:grid;place-items:center;color:#a9bcff;font-size:20px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#0b1325f2;backdrop-filter:blur(18px);border-top:1px solid #26334c;z-index:5}
+.nav button{background:none;border:0;color:#8291ad;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:4px 0}.nav button.active{color:#a9bcff}.nav svg{width:20px;height:20px}
+.view{display:none}.view.active{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.money{font-size:23px;font-weight:800;letter-spacing:-.03em}.muted{color:var(--muted)}
+input[type=number],input[type=text]{width:100%;background:#0b1427;color:var(--text);border:1px solid #334361;border-radius:12px;padding:12px;outline:none}
+input:focus{border-color:var(--blue)}label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:750;background:linear-gradient(120deg,#7895ff,#5874e8);color:#081126;box-shadow:0 6px 18px #5d7be433}.btn.secondary{background:#243453;color:#dce5ff;box-shadow:none;border:1px solid #344666}.btn.full{width:100%;margin-top:13px}
+.category{display:flex;align-items:center;gap:10px;margin:13px 0}.category .name{flex:1;font-size:13px}.category strong{font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.notice{padding:12px;background:#192844;border:1px solid #2c4168;border-radius:13px;color:#c7d5f5;font-size:12px;margin-top:12px}
+.scenario{border:1px solid var(--line);background:#121e36;border-radius:17px;padding:15px;margin-top:12px}
+.choice{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #30415f;border-radius:12px;margin-top:8px;cursor:pointer;color:#dce5f7;font-size:13px}.choice input{accent-color:#7895ff;margin-top:3px}
+.choice.selected{background:#202f55;border-color:#7895ff}
+.feedback{padding:13px;border-radius:13px;background:#172b37;border:1px solid #2b6657;margin-top:12px;color:#c9f5e3;font-size:13px}
+.goalbar{height:11px;background:#27344d;border-radius:20px;overflow:hidden;margin:10px 0}.goalbar i{display:block;height:100%;background:linear-gradient(90deg,#52d6a1,#4dbfcb)}
+.badge{font-size:10px;color:#a7e9d0;background:#173d37;padding:5px 8px;border-radius:99px}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.statbox{background:#0d172a;border:1px solid var(--line);border-radius:14px;padding:13px}.statbox b{display:block;font-size:22px}.statbox span{font-size:11px;color:var(--muted)}
+.chart{height:130px;display:flex;align-items:end;gap:9px;padding:12px 3px 0;border-bottom:1px solid #34415a}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end}.barcol i{display:block;width:70%;min-height:3px;background:linear-gradient(180deg,#7c9aff,#4e68c6);border-radius:7px 7px 2px 2px}.barcol small{font-size:10px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#e7f7ef;color:#0d5138;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:700;z-index:10;display:none;white-space:nowrap}
+@media(min-width:700px){body{padding:20px 0}.app{border:1px solid #1b2944;border-radius:25px;overflow:hidden;background:#0b1222;box-shadow:0 20px 80px #0008}}
+</style></head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M4 17V7m0 10h16M8 14l4-4 3 2 5-6"/></svg></div>FINSMART</div><span class="pill" id="saveStatus">ПРОГРЕСС ЛОКАЛЬНО</span></header>
+
+<section id="home" class="view active">
+<div class="eyebrow">ТВОЙ ФИНАНСОВЫЙ ПРОФИЛЬ</div><h1>Привет! 👋</h1><p class="sub">Учись управлять деньгами на безопасных примерах.</p>
+<div class="hero"><div class="caption">ТВОЙ УЧЕБНЫЙ БЮДЖЕТ</div><div class="balance" id="homeBalance">15 000 ₽</div><div class="caption">Условные деньги · виртуальный месяц</div>
+<div class="hero-stats"><div class="mini"><b id="homeSaved">0 ₽</b><span>Накопления</span></div><div class="mini"><b id="homeMissions">0 / 3</b><span>Пройдено миссий</span></div></div></div>
+<div class="section-head"><h2>Продолжить обучение</h2><button class="link" onclick="go('missions')">Все миссии →</button></div>
+<div class="card mission"><div class="mission-icon">✦</div><div style="flex:1"><b>Твой первый бюджет</b><p class="sub">Распредели доход и сохрани баланс.</p></div><button class="btn" onclick="go('budget')">Начать</button></div>
+<div class="section-head"><h2>Исследуй FINSMART</h2></div>
+<div class="grid2">
+<button class="tile" onclick="go('budget')"><span class="ico">▤</span><b>Мой бюджет</b><small>Доходы и расходы</small></button>
+<button class="tile" onclick="go('goals')"><span class="ico">◎</span><b>Мои цели</b><small>План накоплений</small></button>
+<button class="tile" onclick="go('missions')"><span class="ico">◇</span><b>Ситуации</b><small>Учись выбирать</small></button>
+<button class="tile" onclick="go('progress')"><span class="ico">↗</span><b>Мой прогресс</b><small>Навыки и результаты</small></button>
+</div>
+<div class="notice">Это учебный симулятор. Все суммы виртуальные и не связаны с банковскими счетами.</div>
+</section>
+
+<section id="budget" class="view">
+<div class="eyebrow">ПЛАНИРОВАНИЕ</div><h1>Мой бюджет</h1><p class="sub">Распредели условный доход на месяц.</p>
+<div class="card"><div class="row"><span class="sub">Доступный доход</span><span class="badge">Учебный режим</span></div><div class="money" style="margin:6px 0 14px">15 000 ₽</div>
+<label for="needs">Необходимые расходы, ₽</label><input id="needs" type="number" min="0" max="15000" step="100" value="5000">
+<label for="wants">Желания и развлечения, ₽</label><input id="wants" type="number" min="0" max="15000" step="100" value="3000">
+<label for="savings">Накопления, ₽</label><input id="savings" type="number" min="0" max="15000" step="100" value="4000">
+<label for="reserve">Резерв, ₽</label><input id="reserve" type="number" min="0" max="15000" step="100" value="3000">
+<hr><div class="row"><span class="sub">Распределено</span><b id="allocated">15 000 ₽</b></div><div class="progress" style="margin:9px 0"><i id="budgetBar" style="width:100%"></i></div><div class="row"><span class="sub">Остаток</span><b id="remaining" style="color:var(--green)">0 ₽</b></div>
+<div id="budgetMessage" class="notice">Бюджет распределён. Хорошее начало!</div><button class="btn full" onclick="saveBudget()">Сохранить план</button></div>
+<div class="card"><h3>Зачем нужны категории?</h3><p class="sub">Необходимые расходы покрывают базовые потребности. Желания — необязательные покупки. Накопления помогают достигать целей, а резерв — справляться с неожиданными ситуациями.</p></div>
+</section>
+
+<section id="goals" class="view">
+<div class="eyebrow">ПЛАНИРУЙ БУДУЩЕЕ</div><h1>Мои цели</h1><p class="sub">Создай цель и посмотри, как постепенно к ней прийти.</p>
+<div class="card"><h2>Новая цель</h2><label for="goalName">На что копишь?</label><input id="goalName" type="text" maxlength="40" placeholder="Например, на наушники">
+<label for="goalTarget">Сколько нужно, ₽</label><input id="goalTarget" type="number" min="1" max="1000000" placeholder="6000">
+<label for="goalCurrent">Уже накоплено, ₽</label><input id="goalCurrent" type="number" min="0" max="1000000" value="0">
+<button class="btn full" onclick="addGoal()">Добавить цель</button></div>
+<div id="goalsList"></div>
+</section>
+
+<section id="missions" class="view">
+<div class="eyebrow">УЧИСЬ НА ПРАКТИКЕ</div><h1>Финансовые ситуации</h1><p class="sub">Выбирай решение и изучай его последствия.</p>
+<div class="scenario"><div class="row"><span class="badge">МИССИЯ 01</span><span class="sub">Бюджет</span></div><h2 style="margin-top:12px">Первый месяц</h2><p>У тебя есть 15 000 ₽ на месяц. После планирования ты заметил(а), что распределил(а) 16 500 ₽.</p><p style="margin-top:10px;color:#dce5f7">Что стоит сделать?</p><div id="mission1">
+<label class="choice"><input type="radio" name="m1" value="a"> Пересмотреть необязательные расходы и уложиться в бюджет</label>
+<label class="choice"><input type="radio" name="m1" value="b"> Просто потратить больше, чем есть</label>
+<label class="choice"><input type="radio" name="m1" value="c"> Не учитывать часть расходов</label>
+<button class="btn full" onclick="answerMission(1)">Проверить решение</button><div id="fb1"></div></div></div>
+<div class="scenario"><div class="row"><span class="badge">МИССИЯ 02</span><span class="sub">Импульсивная покупка</span></div><h2 style="margin-top:12px">Скидка только сегодня?</h2><p>Ты увидел(а) вещь со скидкой. Она не была запланирована, но реклама обещает, что предложение скоро закончится.</p><p style="margin-top:10px;color:#dce5f7">Как поступишь?</p>
+<label class="choice"><input type="radio" name="m2" value="a"> Проверю, нужна ли мне вещь и вписывается ли она в бюджет</label>
+<label class="choice"><input type="radio" name="m2" value="b"> Куплю сразу, пока действует скидка</label>
+<label class="choice"><input type="radio" name="m2" value="c"> Возьму деньги из накоплений, не меняя план</label>
+<button class="btn full" onclick="answerMission(2)">Проверить решение</button><div id="fb2"></div></div>
+<div class="scenario"><div class="row"><span class="badge">МИССИЯ 03</span><span class="sub">Финансовый резерв</span></div><h2 style="margin-top:12px">Непредвиденные расходы</h2><p>В середине месяца возникла необходимая незапланированная трата в 1 500 ₽. У тебя есть резерв.</p><p style="margin-top:10px;color:#dce5f7">Что разумнее рассмотреть?</p>
+<label class="choice"><input type="radio" name="m3" value="a"> Использовать часть резерва и позже оценить, как его восстановить</label>
+<label class="choice"><input type="radio" name="m3" value="b"> Игнорировать обязательную трату</label>
+<label class="choice"><input type="radio" name="m3" value="c"> Сразу потратить все накопления на цель</label>
+<button class="btn full" onclick="answerMission(3)">Проверить решение</button><div id="fb3"></div></div>
+</section>
+
+<section id="progress" class="view">
+<div class="eyebrow">ТВОЁ РАЗВИТИЕ</div><h1>Мой прогресс</h1><p class="sub">Отслеживай освоенные навыки.</p>
+<div class="card"><div class="stat-grid"><div class="statbox"><b id="pMissions">0 / 3</b><span>Пройдено миссий</span></div><div class="statbox"><b id="pPoints">0 XP</b><span>Учебные баллы</span></div><div class="statbox"><b id="pGoals">0</b><span>Финансовые цели</span></div><div class="statbox"><b id="pSaved">0 ₽</b><span>В учебных накоплениях</span></div></div></div>
+<div class="card"><h2>Твои навыки</h2><div id="skillList"></div></div>
+<div class="card"><h2>Твой путь</h2><div class="chart" id="progressChart"><div class="barcol"><i style="height:8%"></i><small>Старт</small></div><div class="barcol"><i style="height:8%"></i><small>Бюджет</small></div><div class="barcol"><i style="height:8%"></i><small>Цели</small></div><div class="barcol"><i style="height:8%"></i><small>Решения</small></div></div><p class="sub" style="margin-top:10px">Баллы начисляются за прохождение учебных миссий.</p></div>
+<div class="notice" id="storageNotice">Прогресс сохраняется в этом браузере на этом устройстве. Для переноса на другое устройство скачай резервную копию.</div>
+<button class="btn secondary full" onclick="exportProgress()">Скачать резервную копию прогресса</button>
+<label for="importFile">Восстановить прогресс из резервной копии</label><input id="importFile" type="file" accept="application/json" onchange="importProgress(event)">
+<button class="btn secondary full" onclick="resetAll()">Сбросить учебный прогресс</button>
+</section>
+
+<nav class="nav">
+<button class="active" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
+<button data-go="budget"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 15h4"/></svg>Бюджет</button>
+<button data-go="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Цели</button>
+<button data-go="missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 9 9-9 9-9-9z"/><path d="m9 12 2 2 4-4"/></svg>Миссии</button>
+<button data-go="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17M8 15l4-4 3 2 5-7"/></svg>Прогресс</button>
+</nav><div id="toast" class="toast"></div>
+</div>
+<script>
+const KEY='finsmart_v1';
+const DEFAULT_STATE={budget:{needs:5000,wants:3000,savings:4000,reserve:3000},goals:[],missions:{},xp:0};
+let storageOK=true;
+function readSaved(){try{return JSON.parse(window.localStorage.getItem(KEY)||'null')}catch(e){storageOK=false;return null}}
+let state=readSaved()||structuredClone(DEFAULT_STATE);
+const fmt=n=>Math.round(Number(n)||0).toLocaleString('ru-RU')+' ₽';
+function store(){try{window.localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;document.getElementById('saveStatus').textContent='ПРОГРЕСС СОХРАНЁН'}catch(e){storageOK=false;document.getElementById('saveStatus').textContent='СОХРАНЕНИЕ НЕДОСТУПНО'}render()}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1900)}
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id));window.scrollTo({top:0,behavior:'smooth'});render()}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function budgetValues(){return Object.fromEntries(['needs','wants','savings','reserve'].map(k=>[k,Math.max(0,Number(document.getElementById(k).value)||0)]))}
+function updateBudgetPreview(){let v=budgetValues(),sum=Object.values(v).reduce((a,b)=>a+b,0),left=15000-sum;document.getElementById('allocated').textContent=fmt(sum);document.getElementById('remaining').textContent=fmt(left);document.getElementById('remaining').style.color=left<0?'var(--red)':'var(--green)';document.getElementById('budgetBar').style.width=Math.min(100,sum/15000*100)+'%';document.getElementById('budgetMessage').textContent=left<0?'План превышает доход на '+fmt(-left)+'. Пересмотри категории.':left===0?'Бюджет распределён полностью. Хорошее начало!':'Осталось распределить '+fmt(left)+'. Можно оставить сумму свободной или добавить к одной из категорий.'}
+['needs','wants','savings','reserve'].forEach(id=>document.getElementById(id).addEventListener('input',updateBudgetPreview));
+function saveBudget(){let v=budgetValues(),sum=Object.values(v).reduce((a,b)=>a+b,0);if(sum>15000){toast('План превышает доход');return}state.budget=v;store();toast('План бюджета сохранён')}
+function addGoal(){let name=document.getElementById('goalName').value.trim(),target=Number(document.getElementById('goalTarget').value),current=Number(document.getElementById('goalCurrent').value)||0;if(!name||target<=0||current<0||current>target){toast('Проверь название и суммы');return}state.goals.push({name,target,current});document.getElementById('goalName').value='';document.getElementById('goalTarget').value='';document.getElementById('goalCurrent').value='0';store();toast('Цель добавлена')}
+function renderGoals(){let root=document.getElementById('goalsList');if(!state.goals.length){root.innerHTML='<div class="card empty">Пока нет целей. Создай первую цель выше.</div>';return}root.innerHTML=state.goals.map((g,i)=>{let pct=Math.min(100,g.current/g.target*100);return `<div class="card"><div class="row"><b>${esc(g.name)}</b><span class="badge">${Math.round(pct)}%</span></div><div class="goalbar"><i style="width:${pct}%"></i></div><div class="row"><span class="sub">${fmt(g.current)} из ${fmt(g.target)}</span><button class="link" onclick="addToGoal(${i})">+ Пополнить</button></div></div>`}).join('')}
+function addToGoal(i){let g=state.goals[i],raw=prompt('Сколько виртуальных рублей добавить?');if(raw===null)return;let n=Number(raw);if(!Number.isFinite(n)||n<=0){toast('Введи положительную сумму');return}g.current=Math.min(g.target,g.current+n);store();toast('Прогресс цели обновлён')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const explanations={
+1:{a:'Верно. Если план превышает доход, нужно пересмотреть категории и сначала обеспечить необходимые расходы. Бюджет должен быть реалистичным.',b:'Расходы выше дохода могут привести к нехватке денег. Лучше заранее скорректировать план.',c:'Если не учитывать часть расходов, план перестаёт отражать реальную ситуацию. Полезно учитывать все траты.'},
+2:{a:'Хорошее решение. Пауза помогает отличить реальную потребность от давления рекламы и проверить, подходит ли покупка бюджету.',b:'Срочность предложения может подталкивать к импульсивной покупке. Сначала стоит оценить необходимость и бюджет.',c:'Использование накоплений меняет срок достижения цели. Перед решением важно осознанно оценить этот компромисс.'},
+3:{a:'Разумный вариант для необходимого расхода. Резерв как раз помогает справляться с неожиданными ситуациями; после этого можно продумать его восстановление.',b:'Если расход действительно необходим, игнорирование может создать дополнительные проблемы. Стоит пересмотреть бюджет.',c:'Это может сильно отдалить финансовую цель. Сначала стоит проверить, есть ли резерв или необязательные расходы, которые можно сократить.'}
+};
+const correct={1:'a',2:'a',3:'a'};
+function answerMission(n){let chosen=document.querySelector(`input[name="m${n}"]:checked`);if(!chosen){toast('Сначала выбери вариант');return}let key=chosen.value,fb=document.getElementById('fb'+n);let first=!state.missions[n];state.missions[n]=key;if(first)state.xp+=(key===correct[n]?20:10);fb.className='feedback';fb.textContent=explanations[n][key];store();toast(first?'Миссия завершена · баллы начислены':'Ответ обновлён')}
+function render(){let b=state.budget,saved=b.savings,done=Object.keys(state.missions).length;document.getElementById('homeBalance').textContent=fmt(15000);document.getElementById('homeSaved').textContent=fmt(saved);document.getElementById('homeMissions').textContent=done+' / 3';['needs','wants','savings','reserve'].forEach(k=>{if(document.activeElement!==document.getElementById(k))document.getElementById(k).value=b[k]});updateBudgetPreview();renderGoals();document.getElementById('pMissions').textContent=done+' / 3';document.getElementById('pPoints').textContent=state.xp+' XP';document.getElementById('pGoals').textContent=state.goals.length;document.getElementById('pSaved').textContent=fmt(saved);
+let names=['Планирование бюджета','Осознанные покупки','Финансовый резерв'];document.getElementById('skillList').innerHTML=names.map((n,i)=>{let v=!!state.missions[i+1];return `<div style="margin:13px 0"><div class="row"><span style="font-size:13px">${n}</span><span class="sub">${v?'Освоено':'Не пройдено'}</span></div><div class="progress" style="margin-top:7px"><i style="width:${v?100:0}%"></i></div></div>`}).join('');
+document.querySelectorAll('input[name^="m"]').forEach(el=>{let n=Number(el.name.slice(1));el.checked=state.missions[n]===el.value});for(let n=1;n<=3;n++){let fb=document.getElementById('fb'+n);if(state.missions[n]){fb.className='feedback';fb.textContent=explanations[n][state.missions[n]]}else{fb.className='';fb.textContent=''}}
+let bars=[8,done>=1?100:8, state.goals.length?100:8,done===3?100:8];document.getElementById('progressChart').innerHTML=bars.map((v,i)=>`<div class="barcol"><i style="height:${v}%"></i><small>${['Старт','Бюджет','Цели','Решения'][i]}</small></div>`).join('')}
+function resetAll(){if(confirm('Сбросить бюджет, цели и все учебные достижения?')){state={budget:{needs:5000,wants:3000,savings:4000,reserve:3000},goals:[],missions:{},xp:0};store();toast('Прогресс сброшен')}}
+render();
+</script>
+</body></html>
